@@ -1,0 +1,132 @@
+---
+import Layout from "../layouts/Layout.astro";
+---
+
+<Layout title="Skills – Richard Baltazar">
+  <section class="skills-section">
+    <h3><b>I</b>, Richard Baltazar</h3>
+    <ol>
+      <li>can code in <span>Python</span> and <span>JavaScript</span>,</li>
+      <li>is confident in <span>HTML</span> and <span>CSS</span>,</li>
+      <li>has experience in <span>Dynamics</span>, <span>Excel</span>, <span>Sheets</span>, <span>SQL</span>, and <span>Databases</span>,</li>
+      <li>made design and wireframes using <span>Figma</span> and <span>Photoshop</span>,</li>
+      <li>uses <span>Visual Studio Code</span>,</li>
+      <li>had a project in <span>React</span>,</li>
+      <li>is proficient in <span>Tagalog</span>,</li>
+      <li>is quick to problem-solve and interpret <span>patterns</span> and <span>trends</span>,</li>
+      <li>likes to <span>collaborate</span> and work with others,</li>
+      <li>knows how to <span>manage his time</span>,</li>
+      <li>stays <span>curious</span>,</li>
+      <li>is eager to <span>improve</span> and <span>explore</span>.</li>
+    </ol>
+  </section>
+
+  <style>
+    .skills-section {
+      padding: 1rem;
+    }
+
+    h3 {
+      font-size: 4em;
+      text-align: center;
+      margin: 0;
+      font-family: "Nunito", sans-serif;
+    }
+
+    b {
+      font-family: "Nunito", sans-serif;
+      color: #fff;
+      text-shadow:
+        0 0 8px var(--brand, #F4B400),
+        0 0 15px var(--brand, #F4B400),
+        0 0 25px var(--brand, #F4B400);
+    }
+
+    ol {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding: 0;
+      margin: 0;
+    }
+
+    ol li {
+      font-size: 2em;
+      list-style: none;
+      padding: 0.2em;
+      font-family: "Maitree", serif;
+    }
+
+    span {
+      color: #F4B400;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      cursor: pointer;
+    }
+
+    span:hover {
+      color: #fff;
+      text-shadow: 0 0 10px var(--glow, #F4B400), 0 0 20px var(--glow, #F4B400);
+      transform: scale(1.05);
+    }
+
+    @property --glow {
+      syntax: "<color>";
+      inherits: true;
+      initial-value: #F4B400;
+    }
+
+    @media (max-width: 600px) {
+      .skills-section {
+        padding: 0.75rem;
+      }
+
+      h3 {
+        font-size: 2rem;
+        margin: 0.25rem 0 0.75rem;
+      }
+
+      ol {
+        gap: 0.25rem;
+        padding: 0 0.5rem;
+      }
+
+      ol li {
+        font-size: 1.15rem;
+        line-height: 1.45;
+        padding: 0.15rem 0;
+      }
+
+      span {
+        font-weight: 700;
+      }
+
+      span:hover {
+        transform: none;
+      }
+    }
+
+    @media (min-width: 601px) and (max-width: 1199px) {
+      .skills-section {
+        padding: 1rem;
+      }
+
+      h3 {
+        font-size: 3rem;
+        margin: 0.25rem 0 1rem;
+      }
+
+      ol {
+        gap: 0.35rem;
+        padding: 0 1rem;
+      }
+
+      ol li {
+        font-size: 1.6rem;
+        line-height: 1.5;
+        padding: 0.2rem 0;
+      }
+    }
+  </style>
+</Layout>

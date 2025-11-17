@@ -1,0 +1,241 @@
+---
+interface Props {
+  title?: string;
+  hideFooterNav?: boolean;
+}
+const { title = "Richard Baltazar Website", 
+        hideFooterNav = false,} = Astro.props;
+---
+
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+
+    <link href="/images/favicon.svg" rel="icon" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Exo:ital,wght@0,100..900;1,100..900&family=Maitree:wght@200;300;400;500;600;700&family=Nunito:ital,wght@0,200..1000;1,200..1000&display=swap" rel="stylesheet" />
+  </head>
+
+  <body>
+    <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Toggle theme">
+      🌙 / ☀️
+    </button>
+
+    <h1><a href="/">Richard Baltazar</a></h1>
+    <hr />
+
+    <main>
+      <slot />
+    </main>
+
+    <hr />
+
+    <footer>
+      { !hideFooterNav && (
+        <nav>
+          <ul>
+            <li><a href="/">Home</a></li>
+            <li><a href="/about">About</a></li>
+            <li><a href="/skill">Skills</a></li>
+            <li><a href="/contact">Contact</a></li>
+          </ul>
+        </nav>
+      ) }
+      <p>&copy; 2025 Richard Baltazar</p>
+    </footer>
+
+    <script>
+      document.addEventListener('DOMContentLoaded', function () {
+        document.documentElement.classList.add('js-enabled');
+
+        const THEME_KEY = 'site-theme';
+        const root = document.documentElement;
+
+        const savedTheme = localStorage.getItem(THEME_KEY);
+        if (savedTheme === 'light' || savedTheme === 'dark') {
+          root.dataset.theme = savedTheme;
+        } else {
+          root.dataset.theme = 'dark';
+        }
+
+        const toggleBtn = document.getElementById('theme-toggle');
+        if (!toggleBtn) return;
+
+        function setTheme(next) {
+          root.dataset.theme = next;
+          localStorage.setItem(THEME_KEY, next);
+        }
+
+        toggleBtn.addEventListener('click', () => {
+          const current = root.dataset.theme === 'light' ? 'light' : 'dark';
+          const next = current === 'light' ? 'dark' : 'light';
+
+          const doSwitch = () => setTheme(next);
+
+          if (!document.startViewTransition) {
+            doSwitch();
+          } else {
+            document.startViewTransition(doSwitch);
+          }
+        });
+      });
+    </script>
+
+    <style>
+      :root{
+        --brand: #F4B400;
+
+        --bg: #000000;
+        --fg: #ffffff;
+        --card-bg: #111111;
+        --border: #F4B400;
+      }
+
+      :root[data-theme="light"] {
+        --bg: #f5f5f5;
+        --fg: #111111;
+        --card-bg: #ffffff;
+        --border: #F4B400;
+      }
+
+      :root[data-theme="dark"] {
+        --bg: #000000;
+        --fg: #ffffff;
+        --card-bg: #111111;
+        --border: #F4B400;
+      }
+
+      html, body {
+        overflow-x: hidden;
+        background-color: var(--bg);
+        color: var(--fg);
+      }
+
+      body{
+        background-color: var(--bg);
+        min-height: 100vh;
+        min-height: 100dvh;
+        display: flex;
+        flex-direction: column;
+        margin: 0;
+      }
+
+      main{
+        flex: 1;
+        padding: 1em;
+      }
+
+      h1, h2, h3, p, li, ul{
+        color: var(--fg);
+      }
+
+      h1{
+        margin: 0.5em 0.5em;
+        font-family: 'Nunito', sans-serif;
+        font-weight: 800;
+      }
+
+      hr{
+        width: 100%;
+        border: 1px solid var(--brand,#F4B400);
+      }
+
+      a{
+        color: var(--fg);
+        text-decoration: none;
+      }
+
+      a:hover{
+        color: var(--brand,#F4B400);
+        text-shadow: 0 0 10px var(--brand,#F4B400);
+        transition: 0.3s ease;
+      }
+
+      footer{
+        width: 100%;
+        display: flex;
+        align-items: center;
+        flex-direction: column;
+        padding: 2em 0;
+        gap: 1em;
+      }
+
+      footer p{
+        margin: 1em 0 0 0;
+        font-family: 'Nunito', sans-serif;
+      }
+
+      footer ul{
+        display: flex;
+        list-style: none;
+        gap: 2em;
+        margin: 0;
+        padding: 0;
+        margin-top: auto;
+        justify-content: center;
+      }
+
+      ul{
+        font-family: 'Maitree', serif;
+      }
+
+      .theme-toggle{
+        position: fixed;
+        top: 1rem;
+        right: 1rem;
+        z-index: 1000;
+        padding: 0.25rem 0.75rem;
+        border-radius: 999px;
+        border: 1px solid var(--brand);
+        background-color: var(--brand);
+        color: #000;
+        cursor: pointer;
+        display: none;
+      }
+
+      .js-enabled .theme-toggle{
+        display: inline-block;
+      }
+
+      ::view-transition-old(root), ::view-transition-new(root) {
+        animation-duration: 350ms;
+        animation-timing-function: ease-in-out;
+      }
+
+      @media (max-width: 600px){
+        footer ul{
+          gap: .75rem;
+          padding: .5rem 0 0;
+          justify-content: center;
+          flex-wrap: wrap;
+        }
+        footer a{
+          font-size: 1rem;
+          padding: .5rem .75rem;
+          text-align: center;
+        }
+
+        footer p{
+          font-size: .9rem;
+          text-align: center;
+        }
+      }
+
+      @media (min-width: 601px) and (max-width: 1199px){
+        footer ul{
+          gap: 4rem;
+        }
+        footer a{
+          font-size: 1.15rem;
+        }
+        footer p{
+          font-size: 1rem;
+          text-align: center;
+        }
+      }
+    </style>
+  </body>
+</html>

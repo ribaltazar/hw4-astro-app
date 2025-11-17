@@ -1,0 +1,323 @@
+---
+import Layout from "../layouts/Layout.astro";
+---
+
+<Layout title="About – Richard Baltazar">
+  <section>
+    <h3>Academic Background</h3>
+    <ul>
+      <li>High School</li>
+      <img src="/images/ehs_logo.png" alt="ehs_logo" />
+      <p>
+        <b><span>Escondido</span> High School</b> <br />
+        Year: 2018 - 2022
+      </p>
+
+      <li>College</li>
+      <img src="/images/ucsd_logo.png" alt="ucsd_logo" />
+      <p>
+        <b>University of California, <span>San Diego</span></b> <br />
+        Year: 2022 - 2026 <br />
+        Major: <strong>Computer Science</strong>
+      </p>
+    </ul>
+  </section>
+
+  <article>
+    <h3>Why Computer Science?</h3>
+    <p>
+      Growing up, I loved computers. I would spend hours to play video games on
+      it. I also found it the easiest to study, focus, and do schoolwork when I
+      use computer. I noticed that, and so did my parents. They thought that I
+      would be the most successful if I choose a career in the tech field, and
+      now I'm a CS major
+    </p>
+
+    <h3>Why Data Analyst?</h3>
+    <p>
+      I love the NBA. I'm a big fan of basketball, and even when I was younger,
+      I would spend time analyzing data and statistics of NBA players. I found
+      that intriguing and fun. As I got older, I realized that I could turn that
+      hobby into a career, and so I am choosing to pursue a career in Data
+      Analystics.
+    </p>
+  </article>
+
+  <hr class="pagebreak" />
+
+  <section>
+    <h3>Experiences</h3>
+    <ol>
+      <li><b>San Diego Supercomputer Center</b></li>
+      <p>
+        Position: Business Development Analyst Intern <br />
+        <em>September 2025 - Present</em>
+      </p>
+      <p>
+        Position: Software Engineer Intern <br />
+        <em>June 2025 - September 2025</em>
+      </p>
+
+      <li><b>Kaibigang Pilipino at UCSD</b></li>
+      <p>
+        Position: Software Engineer Volunteer <br />
+        <em>June 2024 - January 2025</em>
+      </p>
+      <p>
+        Position: Talent Show Committee <br />
+        <em>October 2022 - April 2023</em>
+      </p>
+
+      <li><b>Silvergate San Marcos</b></li>
+      <p>
+        Position: Food Server <br />
+        <em>June 2022 - November 2024</em>
+      </p>
+    </ol>
+  </section>
+
+  <section>
+    <h3>Resume</h3>
+    <iframe src="/images/resume.pdf" title="Resume"></iframe>
+  </section>
+
+  <hr class="pagebreak" />
+
+  <fun-facts>
+    <h3>Fun facts about me</h3>
+
+    <b>I enjoy</b>
+    <ul>
+      <li>Working out</li>
+      <li>Eating</li>
+      <li>Music</li>
+      <li>Basketball</li>
+      <li>Thrifting</li>
+    </ul>
+
+    <b>I value</b>
+    <ul>
+      <li>God</li>
+      <li>My family</li>
+      <li>My friends</li>
+      <li>My health</li>
+      <li>My peace</li>
+    </ul>
+
+    <b>I think that</b>
+    <ul>
+      <li>Russell Westbrook is top 2 PG of my generation</li>
+      <li>Costco is the best</li>
+      <li>Air Fryer is top 3 invention of all time</li>
+      <li>Life is good</li>
+      <li>We can do all things through Christ who strengthens us</li>
+    </ul>
+  </fun-facts>
+
+  <style>
+    main {
+      padding: 1em;
+    }
+
+    img {
+      width: 10em;
+      height: 10em;
+    }
+
+    h3 {
+      display: flex;
+      justify-content: center;
+      font-size: 2em;
+      font-family: "Nunito", sans-serif;
+      margin: 0.5rem 0 0.75rem;
+      text-align: center;
+    }
+
+    section ul {
+      list-style: none;
+      display: flex;
+      align-items: center;
+      flex-direction: column;
+      padding: 0;
+      margin: 0;
+    }
+
+    section ol {
+      display: flex;
+      align-items: center;
+      flex-direction: column;
+      padding: 0;
+      margin: 0;
+      list-style: none;
+    }
+
+    section ol li{
+      text-align: center;
+    }
+
+    ol p, ul p {
+      text-align: center;
+      margin: 0.25rem 0 0.5rem;
+    }
+
+    article p {
+      max-width: 50rem;
+      margin: 0.5rem auto 1.5rem;
+      text-align: center;
+      font-family: "Nunito", sans-serif;
+    }
+
+    iframe {
+      width: 80%;
+      height: 50rem;
+      border: none;
+      margin: 0 auto 2em;
+      display: block;
+    }
+
+    fun-facts {
+      display: flex;
+      justify-content: center;
+      text-align: center;
+      flex-wrap: wrap;
+      flex-direction: column;
+      margin-bottom: 1.5rem;
+    }
+
+    fun-facts b {
+      display: block;
+      margin-bottom: 0.5em;
+      font-size: 1.2em;
+      font-family: "Nunito", serif;
+    }
+
+    fun-facts ul {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 0.75rem;
+    }
+
+    fun-facts ul li {
+      padding: 0.2em 0;
+    }
+
+    ul, ol {
+      padding: 0;
+      font-family: "Maitree", serif;
+    }
+
+    .pagebreak {
+      display: flex;
+      align-items: center;
+      width: 50%;
+      margin: 2rem auto;
+    }
+
+    span {
+      color: #f4b400;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      cursor: pointer;
+    }
+
+    span:hover {
+      color: #fff;
+      text-shadow: 0 0 10px #f4b400, 0 0 20px #f4b400;
+      transform: scale(1.05);
+    }
+
+    @media (max-width: 600px) {
+      main {
+        padding: 0.75rem;
+      }
+
+      h3 {
+        font-size: 1.5rem;
+      }
+
+      img {
+        width: 8rem;
+        height: 8rem;
+      }
+
+      article p {
+        padding: 0 1rem;
+        font-size: 1rem;
+        line-height: 1.55;
+      }
+
+      section ul, section ol {
+        gap: 0.25rem;
+        padding: 0 1rem;
+      }
+
+      ol p, ul p {
+        padding: 0 0.5rem;
+      }
+
+      iframe {
+        width: 95%;
+        height: 28rem;
+      }
+
+      .pagebreak {
+        width: 85%;
+      }
+
+      fun-facts {
+        align-items: center;
+        padding: 0 1rem 1.25rem;
+      }
+
+      fun-facts b {
+        font-size: 1.05rem;
+      }
+    }
+
+    @media (min-width: 601px) and (max-width: 1199px) {
+      main {
+        padding: 1rem;
+      }
+
+      h3 {
+        font-size: 1.75rem;
+      }
+
+      img {
+        width: 9rem;
+        height: 9rem;
+      }
+
+      article p {
+        max-width: 42rem;
+        margin: 0 auto 1.25rem;
+        font-size: 1.075rem;
+        line-height: 1.6;
+        padding: 0 1rem;
+      }
+
+      section ul, section ol {
+        gap: 0.35rem;
+        padding: 0 1rem;
+      }
+
+      iframe {
+        width: 88%;
+        height: 38rem;
+      }
+
+      .pagebreak {
+        width: 65%;
+      }
+
+      fun-facts {
+        align-items: center;
+        padding: 0 1rem 1.5rem;
+      }
+
+      fun-facts b {
+        font-size: 1.15rem;
+      }
+    }
+  </style>
+</Layout>
